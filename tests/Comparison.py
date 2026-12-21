@@ -40,6 +40,7 @@ scenarios = [
     "CON_IMG_WFB4_SPC",
     "OPT_IMG_WFB1_SPC",
     "CON_IMG_WFB1_SPC",
+    "OPT_IMG_NFB1_HLC_DET261116",
 ]
 
 # for scenario in scenarios:
@@ -435,7 +436,7 @@ for jj, scenario in enumerate(scenarios):
             f"{mode['inst']['Rconst']}",
             f"{mode['inst']['fnumber']}",
             f"{mode['inst']['Rs']}",
-            f'{straylight[mode["Scenario"]][0]}',
+            f'{straylight[mode["Scenario"].replace("_DET261116", "")][0]}',
             f"{mode['stray_ph_s_pix']}",
         ]
     )
