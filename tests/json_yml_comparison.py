@@ -30,7 +30,7 @@ for yml_path in SCEN_DIR.glob("*.yml"):
         continue  # Skip reference scenario
     with open(yml_path, "r") as f:
         scenario_data = yaml.safe_load(f)
-        scenario_name = scenario_data["DataSpecification"]["ObservationCase"]
+        scenario_name = yml_path.stem  # file stem: ObservationCase is shared by DET261116 variant
         yml_scenarios[scenario_name] = scenario_data
 
 # Load JSON file
@@ -176,7 +176,7 @@ for scenario_name, yml_scenario in yml_scenarios.items():
             )
 
         # Core throughput for B1 HLC
-        if scenario_name.endswith("NFB1_HLC"):
+        if "NFB1_HLC" in scenario_name:
             compare_values(
                 tvac["CoreThput_HLCB1"],
                 json_sys["core_thruput"],

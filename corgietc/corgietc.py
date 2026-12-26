@@ -517,14 +517,17 @@ class corgietc(Nemati):
         )
 
         # set default degredation time if TimeKeeping object not provided
+        # (months since launch = 3 mo transit + time at L2; 21 = 3 + 18)
         if TK is None:
-            monthsAtL2 = 21
+            monthsSinceLaunch = 21
         else:
-            monthsAtL2 = TK.currentTimeNorm.to_value(u.d) / 30.4375  # convert to months
+            monthsSinceLaunch = (
+                TK.currentTimeNorm.to_value(u.d) / 30.4375
+            )  # convert to months
 
-        if monthsAtL2 > 63:
+        if monthsSinceLaunch > 63:
             warnings.warn(
-                f"You have specified a time at L2 of {monthsAtL2} months.  "
+                f"You have specified a time since launch of {monthsSinceLaunch} months.  "
                 "The detector degradation model is not valid beyond 63 "
                 "months, and may produce anomolous values."
             )
@@ -687,7 +690,7 @@ class corgietc(Nemati):
             )
 
             detNoiseRate = fl.detector_noise_rates(
-                inst["DET_CBE_Data"], monthsAtL2, frameTime, mpix, True
+                inst["DET_CBE_Data"], monthsSinceLaunch, frameTime, mpix, True
             )
 
             rdi_penalty = fl.rdi_noise_penalty(
